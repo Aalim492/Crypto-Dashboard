@@ -3,6 +3,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { ThemeProvider } from '@/components/theme-provider';
+import { ErrorBoundary } from '@/components/error-boundary';
 import { CurrencyProvider } from '@/contexts/currency-context';
 import { WatchlistProvider } from '@/contexts/watchlist-context';
 import { PortfolioProvider } from '@/contexts/portfolio-context';
@@ -42,6 +43,7 @@ function Router() {
 
 function App() {
   return (
+    <ErrorBoundary>
     <ThemeProvider defaultTheme="dark" storageKey="crypto-theme">
       <QueryClientProvider client={queryClient}>
         <CurrencyProvider>
@@ -58,6 +60,7 @@ function App() {
         </CurrencyProvider>
       </QueryClientProvider>
     </ThemeProvider>
+    </ErrorBoundary>
   );
 }
 

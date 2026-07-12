@@ -87,12 +87,51 @@ export const useFearGreed = () => {
   });
 };
 
+// CryptoCompare's news endpoint now requires a paid API key, so we source
+// headlines from public RSS feeds via rss2json's free, keyless, CORS-open
+// proxy instead.
+const NEWS_FEEDS = [
+  { url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', name: 'CoinDesk' },
+  { url: 'https://cointelegraph.com/rss', name: 'Cointelegraph' },
+];
+
+function extractImage(item: any): string {
+  if (item.thumbnail) return item.thumbnail;
+  if (item.enclosure?.link) return item.enclosure.link;
+  const match = /<img[^>]+src="([^">]+)"/i.exec(item.description || '');
+  return match?.[1] || '';
+}
+
 export const useNews = () => {
   return useQuery({
     queryKey: ['news'],
     queryFn: async () => {
-      const { data } = await axios.get('https://min-api.cryptocompare.com/data/v2/news/?lang=EN');
-      return data.Data;
+      const results = await Promise.allSettled(
+        NEWS_FEEDS.map(async (feed) => {
+          const { data } = await axios.get('https://api.rss2json.com/v1/api.json', {
+            params: { rss_url: feed.url },
+          });
+          return (data.items || []).map((item: any) => ({
+            id: item.guid || item.link,
+            imageurl: extractImage(item),
+            title: item.title,
+            url: item.link,
+            source_info: { name: feed.name },
+            published_on: Math.floor(new Date(item.pubDate).getTime() / 1000) || Math.floor(Date.now() / 1000),
+            categories: (item.categories || []).join('|'),
+          }));
+        })
+      );
+
+      const articles = results
+        .filter((r): r is PromiseFulfilledResult<any[]> => r.status === 'fulfilled')
+        .flatMap((r) => r.value);
+
+      if (articles.length === 0) {
+        throw new Error('All news feeds failed to load');
+      }
+
+      return articles.sort((a, b) => b.published_on - a.published_on);
     },
     staleTime: 300000, // 5 min
   });

@@ -210,14 +210,14 @@ export default function CoinDetails() {
                 <CardTitle>Links</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                {coin.links?.homepage[0] && (
+                {coin.links?.homepage?.[0] && (
                   <a href={coin.links.homepage[0]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors">
                     <Globe className="h-5 w-5 text-muted-foreground" />
                     <span className="font-medium">Website</span>
                     <ExternalLink className="h-3 w-3 ml-auto text-muted-foreground" />
                   </a>
                 )}
-                {coin.links?.repos_url?.github[0] && (
+                {coin.links?.repos_url?.github?.[0] && (
                   <a href={coin.links.repos_url.github[0]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-2 rounded-md hover:bg-muted transition-colors">
                     <SiGithub className="h-5 w-5 text-muted-foreground" />
                     <span className="font-medium">Source Code</span>

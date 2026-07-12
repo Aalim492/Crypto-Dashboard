@@ -15,7 +15,9 @@ export interface NewsArticle {
 }
 
 export function NewsCard({ article }: { article: NewsArticle }) {
-  const categoryList = article.categories.split('|').slice(0, 2);
+  const categoryList = Array.from(
+    new Set((article.categories || '').split('|').map((c) => c.trim()).filter(Boolean))
+  ).slice(0, 2);
 
   return (
     <Card className="overflow-hidden hover:border-primary/50 transition-colors h-full flex flex-col group bg-card">

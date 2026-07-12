@@ -16,7 +16,7 @@ export default function News() {
     const cats = new Set<string>();
     cats.add("ALL");
     news.forEach((n: any) => {
-      n.categories.split("|").forEach((c: string) => {
+      (n.categories || "").split("|").forEach((c: string) => {
         if (c.trim()) cats.add(c.trim());
       });
     });
@@ -26,7 +26,7 @@ export default function News() {
   const filteredNews = useMemo(() => {
     if (!news) return [];
     if (category === "ALL") return news;
-    return news.filter((n: any) => n.categories.includes(category));
+    return news.filter((n: any) => (n.categories || "").includes(category));
   }, [news, category]);
 
   return (

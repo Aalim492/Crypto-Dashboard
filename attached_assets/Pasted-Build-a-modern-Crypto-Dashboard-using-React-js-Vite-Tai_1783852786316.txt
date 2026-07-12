@@ -1,0 +1,111 @@
+Build a modern Crypto Dashboard using React.js, Vite, Tailwind CSS, and JavaScript.
+
+Requirements:
+
+- Create a fully responsive dashboard with a dark theme.
+- Use React functional components and Hooks.
+- Organize the project with reusable components.
+- Use React Router for navigation.
+- Use Axios to fetch data from the CoinGecko API.
+- Add loading skeletons and proper error handling.
+
+Pages:
+1. Dashboard
+2. Markets
+3. Coin Details
+4. Watchlist
+5. Portfolio
+6. News
+7. Settings
+
+Dashboard Features:
+- Global crypto market statistics
+- Top gainers and losers
+- Trending coins
+- Top cryptocurrencies table
+- Market cap chart
+- Portfolio summary
+- Fear & Greed Index
+- Latest crypto news
+
+Markets Page:
+- Search cryptocurrencies
+- Filter by Market Cap
+- Sort by Price, Market Cap, Volume, and 24h Change
+- Pagination
+- Responsive table
+
+Coin Details:
+- Coin logo
+- Price
+- Market Cap
+- Volume
+- Supply
+- Price change percentages
+- Interactive 7D, 30D, 90D, 1Y charts using Recharts
+- Historical data
+- Description
+- Links to official website, GitHub, Twitter
+
+Watchlist:
+- Add/remove favorite coins
+- Store data in Local Storage
+
+Portfolio:
+- Add holdings manually
+- Calculate profit/loss
+- Portfolio allocation chart
+- Total portfolio value
+
+News:
+- Crypto news cards
+- Category filters
+
+Settings:
+- Dark/Light mode
+- Currency selector (USD, INR, EUR)
+- Language selector
+
+Components:
+- Sidebar
+- Navbar
+- Search Bar
+- Coin Card
+- Market Table
+- Price Chart
+- Portfolio Card
+- News Card
+- Statistic Card
+- Footer
+- Loader
+- Error Component
+
+Animations:
+- Framer Motion
+- Hover animations
+- Smooth page transitions
+- Animated counters
+
+Use:
+- React
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Recharts
+- React Icons
+- Framer Motion
+
+Project Structure:
+src/
+ components/
+ pages/
+ hooks/
+ context/
+ services/
+ utils/
+ assets/
+
+Use Context API for global state.
+
+Write clean, modular, commented code following best React practices.

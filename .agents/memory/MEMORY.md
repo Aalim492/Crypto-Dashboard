@@ -1,0 +1,1 @@
+- [CoinGecko public API quirks](coingecko-public-api.md) — free-tier 429s can appear as CORS errors in-browser; retry on 429 AND no-response cases.
